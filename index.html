@@ -41,7 +41,24 @@
     .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--sage); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     .eyebrow::before { width: 38px; height: 2px; background: var(--gold); content: ""; }
     h1 { max-width: 100%; margin: 0; font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif; font-size: clamp(2.4rem,5vw,4.5rem); font-weight: 500; letter-spacing: -.045em; line-height: .96; white-space: nowrap; }
-    .hero-role { max-width: 630px; margin: 24px 0 28px; color: #d6e3dd; font-size: clamp(1.05rem,2vw,1.28rem); }
+    .hero-carousel { max-width: 650px; margin: 22px 0 24px; padding: 13px 16px 10px; border-left: 2px solid var(--gold); background: rgba(255,255,255,.045); }
+    .hero-slide[hidden] { display: none; }
+    .hero-slide:not([hidden]) { animation: cv-slide-in .35s ease both; }
+    @keyframes cv-slide-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+    .hero-slide-label { margin: 0 0 3px; color: var(--gold); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-slide h2 { margin: 0 0 3px; color: #fff; font-size: clamp(1.05rem,1.7vw,1.25rem); font-weight: 750; line-height: 1.25; }
+    .hero-slide-meta { margin: 0 0 5px; color: var(--sage); font-size: .82rem; font-weight: 650; }
+    .hero-slide-text { margin: 0; color: #d6e3dd; font-size: .9rem; line-height: 1.45; }
+    .hero-carousel-controls { display: none; align-items: center; gap: 10px; margin-top: 11px; }
+    .js-enabled .hero-carousel-controls { display: flex; }
+    .carousel-navigation { display: flex; align-items: center; gap: 8px; }
+    .carousel-arrow { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgba(189,211,199,.4); border-radius: 50%; background: transparent; color: #fff; cursor: pointer; font-size: 1.1rem; line-height: 1; }
+    .carousel-dots { display: flex; align-items: center; gap: 7px; }
+    .carousel-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.4); cursor: pointer; }
+    .carousel-dot[aria-current="true"] { width: 21px; border-radius: 8px; background: var(--gold); }
+    .carousel-count { min-width: 48px; margin-left: auto; color: var(--sage); font-size: .77rem; text-align: right; }
+    .carousel-toggle { padding: 5px 9px; border: 1px solid rgba(189,211,199,.4); border-radius: 5px; background: transparent; color: #fff; cursor: pointer; font: inherit; font-size: .75rem; }
+    .hero-carousel button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 10px 18px; border: 1px solid var(--sage); border-radius: 6px; cursor: pointer; font-weight: 750; transition: .2s ease; }
     .button-primary { border-color: var(--gold); background: var(--gold); color: var(--forest-deep); }
@@ -62,10 +79,6 @@
     .value:last-child { border-right: 0; }
     .value strong { display: block; color: var(--forest-light); font-family: Georgia,serif; font-size: 1.55rem; line-height: 1.15; }
     .value span { display: block; margin-top: 8px; color: var(--muted); font-size: .88rem; }
-
-    .video-section { background: var(--cream); }
-    .video-frame { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--forest-deep); box-shadow: 0 18px 50px rgba(16,42,37,.12); }
-    .video-frame video { display: block; width: 100%; aspect-ratio: 16/9; background: var(--forest-deep); }
 
     .expertise-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
     .expertise-card { min-height: 230px; padding: 26px; border: 1px solid var(--line); border-radius: 8px; background: #fff; transition: .22s ease; }
@@ -123,9 +136,16 @@
       .brand span:last-child { display: none; }
       .nav-cta { padding-inline: 11px; }
       h1 { font-size: clamp(2rem,8.2vw,2.8rem); }
-      .hero-role { font-size: 1rem; }
+      .hero-carousel { margin-block: 18px 20px; padding-inline: 12px; }
+      .hero-slide-text { font-size: .86rem; }
+      .hero-carousel-controls { gap: 7px; }
+      .carousel-navigation { gap: 6px; }
+      .carousel-toggle { padding-inline: 7px; }
       .section { padding-block: 58px; }
       footer .container { gap: 12px; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slide:not([hidden]) { animation: none; }
     }
   </style>
 </head>
@@ -134,7 +154,7 @@
     <nav class="nav container" aria-label="Navigation principale">
       <a class="brand" href="#accueil"><span class="brand-mark">YE</span><span>Youssef El Hssaini</span></a>
       <div class="nav-links">
-        <a href="#video">Profil vidéo</a>
+        <a href="#cv-slideshow">Diaporama CV</a>
         <a href="#expertise">Expertise</a>
         <a href="#approche">Méthode</a>
         <a href="#contact">Contact</a>
@@ -148,10 +168,56 @@
       <div>
         <p class="eyebrow">Profil professionnel</p>
         <h1>Youssef El Hssaini</h1>
-        <p class="hero-role">Responsable opérationnel spécialisé dans le conditionnement, la gestion des stocks, la supply chain et le management d’équipes.</p>
+        <div class="hero-carousel" id="cv-slideshow" role="region" aria-roledescription="carrousel" aria-label="Diaporama des éléments du CV">
+          <div class="hero-slides">
+            <article class="hero-slide" role="group" aria-roledescription="diapositive" aria-label="1 sur 5">
+              <p class="hero-slide-label">Expérience · Depuis janvier 2020</p>
+              <h2>Responsable station de conditionnement</h2>
+              <p class="hero-slide-meta">Domaines Zniber · El Hajeb</p>
+              <p class="hero-slide-text">Supervision des opérations, organisation des équipes, paramétrage des machines et suivi de la qualité et de la traçabilité.</p>
+            </article>
+            <article class="hero-slide" role="group" aria-roledescription="diapositive" aria-label="2 sur 5" hidden>
+              <p class="hero-slide-label">Expérience · 2016–2019</p>
+              <h2>Gestionnaire des stocks et de la main-d’œuvre</h2>
+              <p class="hero-slide-meta">Domaines Zniber · El Hajeb</p>
+              <p class="hero-slide-text">Prévision des besoins, approvisionnements, suivi des commandes et réceptions, optimisation du stockage et affectation des équipes.</p>
+            </article>
+            <article class="hero-slide" role="group" aria-roledescription="diapositive" aria-label="3 sur 5" hidden>
+              <p class="hero-slide-label">Compétences</p>
+              <h2>Supply chain, achats et gestion</h2>
+              <p class="hero-slide-text">Gestion des stocks, approvisionnement, contrôle de gestion, suivi des coûts et analyse des données. Rigueur, méthode et esprit d’équipe.</p>
+            </article>
+            <article class="hero-slide" role="group" aria-roledescription="diapositive" aria-label="4 sur 5" hidden>
+              <p class="hero-slide-label">Formation</p>
+              <h2>Audit et contrôle de gestion</h2>
+              <p class="hero-slide-meta">Licence professionnelle · Université Moulay Ismaïl · 2017–2018</p>
+              <p class="hero-slide-text">Également diplômé technicien spécialisé en gestion d’entreprise à l’OFPPT de Meknès (2014–2016).</p>
+            </article>
+            <article class="hero-slide" role="group" aria-roledescription="diapositive" aria-label="5 sur 5" hidden>
+              <p class="hero-slide-label">Outils & langues</p>
+              <h2>Des outils au service des opérations</h2>
+              <p class="hero-slide-meta">SAP · TraceFruit · BarTender · Sage · Microsoft Office</p>
+              <p class="hero-slide-text">Arabe · Français · Anglais</p>
+            </article>
+          </div>
+          <div class="hero-carousel-controls">
+            <div class="carousel-navigation">
+              <button class="carousel-arrow" id="cv-slide-previous" type="button" aria-label="Diapositive précédente">‹</button>
+              <div class="carousel-dots" role="group" aria-label="Choisir une diapositive">
+                <button class="carousel-dot" type="button" aria-label="Afficher l’expérience depuis 2020" aria-current="true"></button>
+                <button class="carousel-dot" type="button" aria-label="Afficher l’expérience de 2016 à 2019"></button>
+                <button class="carousel-dot" type="button" aria-label="Afficher les compétences"></button>
+                <button class="carousel-dot" type="button" aria-label="Afficher la formation"></button>
+                <button class="carousel-dot" type="button" aria-label="Afficher les outils et langues"></button>
+              </div>
+              <button class="carousel-arrow" id="cv-slide-next" type="button" aria-label="Diapositive suivante">›</button>
+            </div>
+            <span class="carousel-count" id="cv-slide-count" aria-hidden="true">01 / 05</span>
+            <button class="carousel-toggle" id="cv-slide-toggle" type="button" aria-label="Mettre le diaporama en pause">Pause</button>
+          </div>
+        </div>
         <div class="actions">
           <a class="button button-primary" href="#expertise">Découvrir mon profil</a>
-          <a class="button button-secondary" href="#video">Voir mon profil en vidéo</a>
           <a class="button button-secondary" href="#demander-cv">Demander mon CV</a>
         </div>
       </div>
@@ -169,21 +235,6 @@
         <div class="value"><strong>Performance durable</strong><span>Traçabilité, rigueur et amélioration continue</span></div>
       </div>
     </div>
-
-    <section class="section video-section" id="video">
-      <div class="container">
-        <div class="section-heading">
-          <h2>Mon profil en vidéo</h2>
-          <p>Une présentation de mon parcours, de mes expertises opérationnelles et de ma méthode de travail.</p>
-        </div>
-        <div class="video-frame">
-          <video controls preload="metadata" aria-label="Présentation du profil professionnel de Youssef El Hssaini">
-            <source src="portfolio-tour.webm" type="video/webm">
-            Votre navigateur ne prend pas en charge la lecture de cette vidéo.
-          </video>
-        </div>
-      </div>
-    </section>
 
     <section class="section" id="expertise">
       <div class="container">
@@ -245,6 +296,83 @@
   <footer id="fin-page"><div class="container"><span>© <span id="year"></span> Youssef El Hssaini</span><span>Gestion · Logistique · Performance</span></div></footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+    const cvCarousel = document.getElementById("cv-slideshow");
+    if (cvCarousel) {
+      const slides = Array.from(cvCarousel.querySelectorAll(".hero-slide"));
+      const dots = Array.from(cvCarousel.querySelectorAll(".carousel-dot"));
+      const previousButton = document.getElementById("cv-slide-previous");
+      const nextButton = document.getElementById("cv-slide-next");
+      const toggleButton = document.getElementById("cv-slide-toggle");
+      const slideCount = document.getElementById("cv-slide-count");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let currentSlide = 0;
+      let paused = reducedMotion.matches;
+      let pointerInside = false;
+      let focusInside = false;
+      let timer;
+
+      function updateTimer() {
+        window.clearInterval(timer);
+        if (!paused && !pointerInside && !focusInside && !document.hidden) {
+          timer = window.setInterval(function () {
+            showSlide(currentSlide + 1);
+          }, 6500);
+        }
+      }
+
+      function showSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        slides.forEach(function (slide, slideIndex) {
+          slide.hidden = slideIndex !== currentSlide;
+          slide.setAttribute("aria-label", (slideIndex + 1) + " sur " + slides.length);
+          if (slideIndex === currentSlide) {
+            dots[slideIndex].setAttribute("aria-current", "true");
+          } else {
+            dots[slideIndex].removeAttribute("aria-current");
+          }
+        });
+        slideCount.textContent = String(currentSlide + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+        updateTimer();
+      }
+
+      function updateToggle() {
+        toggleButton.textContent = paused ? "Reprendre" : "Pause";
+        toggleButton.setAttribute("aria-label", paused ? "Reprendre le diaporama automatique" : "Mettre le diaporama en pause");
+      }
+
+      previousButton.addEventListener("click", function () { showSlide(currentSlide - 1); });
+      nextButton.addEventListener("click", function () { showSlide(currentSlide + 1); });
+      dots.forEach(function (dot, index) {
+        dot.addEventListener("click", function () { showSlide(index); });
+      });
+      toggleButton.addEventListener("click", function () {
+        paused = !paused;
+        updateToggle();
+        updateTimer();
+      });
+      cvCarousel.addEventListener("pointerenter", function () {
+        pointerInside = true;
+        updateTimer();
+      });
+      cvCarousel.addEventListener("pointerleave", function () {
+        pointerInside = false;
+        updateTimer();
+      });
+      cvCarousel.addEventListener("focusin", function () {
+        focusInside = true;
+        updateTimer();
+      });
+      cvCarousel.addEventListener("focusout", function (event) {
+        if (!(event.relatedTarget instanceof Node) || !cvCarousel.contains(event.relatedTarget)) {
+          focusInside = false;
+          updateTimer();
+        }
+      });
+      document.addEventListener("visibilitychange", updateTimer);
+      showSlide(0);
+      updateToggle();
+      document.documentElement.classList.add("js-enabled");
+    }
     document.getElementById("cv-request-form").addEventListener("submit", function (event) {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
