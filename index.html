@@ -63,6 +63,10 @@
     .value strong { display: block; color: var(--forest-light); font-family: Georgia,serif; font-size: 1.55rem; line-height: 1.15; }
     .value span { display: block; margin-top: 8px; color: var(--muted); font-size: .88rem; }
 
+    .video-section { background: var(--cream); }
+    .video-frame { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--forest-deep); box-shadow: 0 18px 50px rgba(16,42,37,.12); }
+    .video-frame video { display: block; width: 100%; aspect-ratio: 16/9; background: var(--forest-deep); }
+
     .expertise-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
     .expertise-card { min-height: 230px; padding: 26px; border: 1px solid var(--line); border-radius: 8px; background: #fff; transition: .22s ease; }
     .expertise-card:hover { transform: translateY(-5px); border-color: var(--sage); box-shadow: 0 18px 38px rgba(16,42,37,.08); }
@@ -130,6 +134,7 @@
     <nav class="nav container" aria-label="Navigation principale">
       <a class="brand" href="#accueil"><span class="brand-mark">YE</span><span>Youssef El Hssaini</span></a>
       <div class="nav-links">
+        <a href="#video">Profil vidéo</a>
         <a href="#expertise">Expertise</a>
         <a href="#approche">Méthode</a>
         <a href="#contact">Contact</a>
@@ -146,6 +151,7 @@
         <p class="hero-role">Responsable opérationnel spécialisé dans le conditionnement, la gestion des stocks, la supply chain et le management d’équipes.</p>
         <div class="actions">
           <a class="button button-primary" href="#expertise">Découvrir mon profil</a>
+          <a class="button button-secondary" href="#video">Voir mon profil en vidéo</a>
           <a class="button button-secondary" href="#demander-cv">Demander mon CV</a>
         </div>
       </div>
@@ -163,6 +169,21 @@
         <div class="value"><strong>Performance durable</strong><span>Traçabilité, rigueur et amélioration continue</span></div>
       </div>
     </div>
+
+    <section class="section video-section" id="video">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Mon profil en vidéo</h2>
+          <p>Une présentation de mon parcours, de mes expertises opérationnelles et de ma méthode de travail.</p>
+        </div>
+        <div class="video-frame">
+          <video controls preload="metadata" aria-label="Présentation du profil professionnel de Youssef El Hssaini">
+            <source src="portfolio-tour.webm" type="video/webm">
+            Votre navigateur ne prend pas en charge la lecture de cette vidéo.
+          </video>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="expertise">
       <div class="container">
